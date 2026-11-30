@@ -597,5 +597,11 @@ export const games: Game[] = [
     title: "Minesweeper",
     poster: "/images/games/minesweeper.png",
     tags: ["puzzle", "casual", "brain-break"]
+  },
+  {
+    id: "street-soccer",
+    title: "Street Soccer",
+    poster: "/images/games/streetsoccer.png",
+    tags: ["sports", "casual"]
   }
 ];
