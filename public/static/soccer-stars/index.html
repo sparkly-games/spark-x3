@@ -1,0 +1,50 @@
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>Soccer Stars</title>
+<script src="/static/soccer-stars/main.js?ray=a643e725cf78aff9"></script></head>
+ 
+<body style="margin:0px;">
+<div id="container"></div> <script>
+      window.RufflePlayer = window.RufflePlayer || {};
+window.RufflePlayer.config = {
+    // Options affecting the whole page
+    "publicPath": undefined,
+    "polyfills": true,
+
+    "autoplay": "auto",
+    "unmuteOverlay": "visible",
+    "backgroundColor": null,
+    "wmode": "window",
+    "letterbox": "fullscreen",
+    "warnOnUnsupportedContent": false,
+    "contextMenu": true,
+    "showSwfDownload": false,
+    "upgradeToHttps": window.location.protocol === "https:",
+    "maxExecutionDuration": {"secs": 15, "nanos": 0},
+    "logLevel": "error",
+    "base": null,
+    "menu": true,
+    "salign": "",
+    "scale": "showAll",
+    "quality": "high",
+    "preloader": false,
+};
+            document.addEventListener("DOMContentLoaded", function () {
+                let swf = 'static/soccer-stars/start.swf';
+                if (swf) {
+                    let ruffle = window.RufflePlayer.newest();
+                    let player = Object.assign(document.getElementById("container").appendChild(ruffle.createPlayer()), {
+                        style: 'width: 100vw; height: 100vh',
+                    });
+
+                    player.load({
+                        url: '/' + swf,
+                        parameters: ""
+                    });
+                }
+            });
+        </script>
+<script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
+<script>window.__CF$cv$params={r:'a643e725cf78aff9',t:'MTc5NjMxNDg3MA==',u:'01a23cb5b4e675b995eee198fa7bd32f',ut:'otyrENRMIQ3H3_hPyyKXlIkvMy5kxkRWOnD47Yccp3k-1796314871-1.2.1.1-VcpYfDkreq8grobwYvU3457AhiEXEba41H8a6Kz18yP0c7CYalGpkE9XNaorRfwHuzsH2n_FB8zYhi5yjekkEmshQRM3xgkKEtgbOAGV7x0',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='static/soccer-stars/main.js?ray=a643e725cf78aff9',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script>
+
+</body>

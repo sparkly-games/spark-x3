@@ -603,5 +603,12 @@ export const games: Game[] = [
     title: "Street Soccer",
     poster: "/images/games/streetsoccer.png",
     tags: ["sports", "casual"]
+  },
+  {
+    id: "soccer-stars",
+    title: "Soccer Stars",
+    broken: true, // Pending testing for mobile.
+    poster: "/images/games/soccerstars.png",
+    tags: ["sports", "casual"]
   }
 ];
