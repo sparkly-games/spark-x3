@@ -1,5 +1,5 @@
 
-import { FishingHook, MessageCircleMore, Music, Search, X } from "lucide-react";
+import { Search, X } from "lucide-react";
 import { useState } from "react";
 
 import { useLanguage } from "../src/localisation/LanguageContext";
