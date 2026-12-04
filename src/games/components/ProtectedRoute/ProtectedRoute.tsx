@@ -47,7 +47,7 @@ export default function ProtectedRoute({
       setBan(matchingBan ?? null);
       setLoading(false);
       if (!ban) {
-        navigate("/games");
+        navigate("/");
       }
     });
   }, [deviceId]);

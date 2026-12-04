@@ -179,67 +179,6 @@ export default function Navbar({ onSearch, ver, showSearch }: NavbarProps) {
         )}
         </div>
 
-      {/* Right: Language and music */}
-      <div className="flex items-center gap-2 justify-self-end">
-        {/* Krillion */}
-        <button
-          type="button"
-          disabled
-          title="Krillion"
-          aria-label="Krillion"
-          className={`
-            flex h-9 w-9 items-center justify-center
-            rounded border border-zinc-700 bg-zinc-800
-            text-zinc-300 transition
-
-            disabled:cursor-not-allowed disabled:opacity-50
-          `}
-          onClick={() => {
-            window.open("https://krillion.sparkx3.lgbt.sh", "_blank", "noopener,noreferrer");
-          }}
-        >
-          <FishingHook size={18} />
-        </button>
-
-
-        {/* Music */}
-        <button
-          type="button"
-          title="Music"
-          aria-label="Music"
-          className={`
-            flex h-9 w-9 items-center justify-center
-            rounded border border-zinc-700 bg-zinc-800
-            text-zinc-300 transition
-
-            disabled:cursor-not-allowed disabled:opacity-50
-          `}
-          onClick={() => {
-            window.open("https://lyra.sparkx3.lgbt.sh", "_blank", "noopener,noreferrer");
-          }}
-        >
-          <Music size={18} />
-        </button>
-
-        {/* Sharkord */}
-        <button
-          type="button"
-          title="Sharkord"
-          aria-label="Sharkord"
-          className={`
-            flex h-9 w-9 items-center justify-center
-            rounded border border-zinc-700 bg-zinc-800
-            text-zinc-300 transition
-
-            disabled:cursor-not-allowed disabled:opacity-50
-          `}
-          onClick={() => {
-            window.open("https://sharkord.sparkx3.lgbt.sh/", "_blank", "noopener,noreferrer");
-          }}
-        >
-          <MessageCircleMore size={18} />
-        </button>
-      </div>
     </nav>
   );
 }

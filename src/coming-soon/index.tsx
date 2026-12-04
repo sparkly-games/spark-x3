@@ -14,7 +14,6 @@ export default function ComingSoon() {
   const navigate = useNavigate();
 
   const idToPathMap: Record<string, string> = {
-    calc: "/smart-calculator",
     // Add more mappings here:
     // notes: "/notes",
     // revision: "/revision",

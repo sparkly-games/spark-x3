@@ -1,5 +1,6 @@
 import { Routes, Route } from "react-router-dom";
 
+import Launcher from "./launcher";
 import Home from "./games/pages/Home/Home";
 import Play from "./games/pages/Play/Play";
 import ComingSoon from "./coming-soon/index";
@@ -21,6 +22,7 @@ export default function App() {
 function AppRoutes() {
   return (
     <Routes>
+      <Route path="/" element={<Launcher />} />
       <Route path="/games" element={<Home />} />
       <Route path="/play/:id" element={<Play />} />
       <Route path="/coming-soon/*" element={<ComingSoon />} />

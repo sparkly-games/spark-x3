@@ -80,3 +80,15 @@
     transform: rotate(180deg);
   }
 }
+
+.center-screen {
+  position: absolute;
+  background-color: #292929;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+}
