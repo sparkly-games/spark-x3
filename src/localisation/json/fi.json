@@ -20,6 +20,19 @@
         "strategy": "Strategia"
     },
     "pages": {
+        "launcher": {
+            "games": "Pelit",
+            "gamesDesc": "pelaa laadukkaita estottomia pelejä",
+            "lyra": "Lyra",
+            "lyraDesc": "kuuntele SoundCloudia ilman estoja",
+            "sharkord": "Sharkord",
+            "sharkordDesc": "lähetä viestejä kavereillesi",
+            "clickToOpenAdminPanel": "Avaa ylläpitopaneeli napsauttamalla",
+            "photoBy": "Kuva:",
+            "on": "/",
+            "unsplash": "Unsplash",
+            "go": "Siirry"
+        },
         "home": {
             "title": "Spark X3",
             "games": "Pelit",

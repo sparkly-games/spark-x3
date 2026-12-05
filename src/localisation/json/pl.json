@@ -20,6 +20,19 @@
         "strategy": "Strategia"
     },
     "pages": {
+        "launcher": {
+            "games": "Gry",
+            "gamesDesc": "graj w dobre, odblokowane gry",
+            "lyra": "Lyra",
+            "lyraDesc": "słuchaj odblokowanego SoundClouda",
+            "sharkord": "Sharkord",
+            "sharkordDesc": "pisz ze znajomymi",
+            "clickToOpenAdminPanel": "Kliknij, aby otworzyć panel administratora",
+            "photoBy": "Autor zdjęcia:",
+            "on": "w serwisie",
+            "unsplash": "Unsplash",
+            "go": "Przejdź"
+        },
         "home": {
             "title": "Spark X3",
             "games": "Gry",

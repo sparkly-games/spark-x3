@@ -12,21 +12,22 @@ interface Props {
 }
 
 export default function GameRow({ title, games }: Props) {
-  const strings = useLanguage().lang.src;
+  const strings = useLanguage().lang.src.pages.home;
+  const tags = useLanguage().lang.src.tags;
   const gamesSorted = [...games].sort((a, b) => a.title.localeCompare(b.title));
 
   const [isCollapsed, setIsCollapsed] = useState(true);
 
   useEffect(() => {
-    if (title === strings.pages.home.searchResults) {
+    if (title === strings.searchResults) {
       setIsCollapsed(false);
     }
-  }, [title, strings.pages.home.searchResults]);
+  }, [title, strings.searchResults]);
 
   const displayTitle =
-    title === strings.pages.home.searchResults
-      ? strings.pages.home.searchResults
-      : strings.tags[title] ?? title;
+    title === strings.searchResults
+      ? strings.searchResults
+      : tags[title] ?? title;
 
   return (
     <section className="mt-4">

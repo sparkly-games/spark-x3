@@ -20,6 +20,19 @@
     "strategy": "Stratégie"
   },
   "pages": {
+    "launcher": {
+        "games": "Jeux",
+        "gamesDesc": "jouez à des jeux débloqués de qualité",
+        "lyra": "Lyra",
+        "lyraDesc": "écoutez SoundCloud en version débloquée",
+        "sharkord": "Sharkord",
+        "sharkordDesc": "envoyez des messages à vos amis",
+        "clickToOpenAdminPanel": "Cliquez pour ouvrir le panneau d’administration",
+        "photoBy": "Photo de",
+        "on": "sur",
+        "unsplash": "Unsplash",
+        "go": "OK"
+    },
     "home": {
       "title": "Spark X3",
       "games": "Jeux",

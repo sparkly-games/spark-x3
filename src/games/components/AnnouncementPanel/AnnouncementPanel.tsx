@@ -35,7 +35,7 @@ export default function AnnouncementPanel({
   onMarkAllRead,
 }: Props) {
   const { language, lang } = useLanguage();
-  const strings = lang.src;
+  const strings = lang.src.pages.announcements;
 
   if (language !== "en") {
     return (
@@ -70,7 +70,7 @@ export default function AnnouncementPanel({
             <Megaphone size={16} />
 
             <span className="font-semibold">
-              {strings.pages.announcements.label}
+              {strings.label}
             </span>
           </div>
         </div>
@@ -95,7 +95,7 @@ export default function AnnouncementPanel({
 
           <div>
             <p className="text-sm font-medium text-zinc-300">
-              {strings.pages.announcements.notAvailableInYourLocale}
+              {strings.notAvailableInYourLocale}
             </p>
           </div>
         </div>
@@ -135,7 +135,7 @@ export default function AnnouncementPanel({
           <Megaphone size={16} />
 
           <span className="font-semibold">
-            {strings.pages.announcements.label}
+            {strings.label}
           </span>
 
           {unreadAnnouncements.length > 0 && (

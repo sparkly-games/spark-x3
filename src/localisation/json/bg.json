@@ -20,6 +20,19 @@
     "strategy": "Стратегия"
   },
   "pages": {
+    "launcher": {
+        "games": "Игри",
+        "gamesDesc": "играйте качествени отблокирани игри",
+        "lyra": "Lyra",
+        "lyraDesc": "слушайте отблокиран SoundCloud",
+        "sharkord": "Sharkord",
+        "sharkordDesc": "пишете на приятелите си",
+        "clickToOpenAdminPanel": "Щракнете, за да отворите административния панел",
+        "photoBy": "Снимка от",
+        "on": "в",
+        "unsplash": "Unsplash",
+        "go": "Напред"
+    },
     "home": {
       "title": "Spark X3",
       "games": "Игри",

@@ -13,7 +13,7 @@ interface Props {
 
 export default function GameCard({ game }: Props) {
 
-  const strings = useLanguage().lang.src;
+  const strings = useLanguage().lang.src.pages.play;
   const navigate = useNavigate();
 
   const broken = game.broken ?? false;
@@ -159,7 +159,7 @@ export default function GameCard({ game }: Props) {
               text-zinc-500
             "
           >
-            {disabled ? strings.pages.play.broken : strings.pages.play.play}
+            {disabled ? strings.broken : strings.play}
           </span>
         </div>
       </div>

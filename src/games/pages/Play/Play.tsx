@@ -7,7 +7,7 @@ import { useLanguage } from "../../../localisation/LanguageContext";
 export default function Play() {
   let { id } = useParams();
 
-  const strings = useLanguage().lang.src;
+  const strings = useLanguage().lang.src.pages.play;
 
   const navigate = useNavigate();
 
@@ -76,7 +76,7 @@ export default function Play() {
             </h1>
 
             <p className="text-xs text-zinc-500">
-              {strings.pages.play.playingNow}
+              {strings.playingNow}
             </p>
           </div>
         </div>
@@ -173,11 +173,11 @@ export default function Play() {
             >
               <div className="text-center">
                 <div className="mb-2 text-sm font-semibold">
-                  {strings.pages.play.loadingGameTextLine1}
+                  {strings.loadingGameTextLine1}
                 </div>
 
                 <div className="text-xs text-zinc-500">
-                  {strings.pages.play.loadingGameTextLine2}
+                  {strings.loadingGameTextLine2}
                 </div>
               </div>
             </div>

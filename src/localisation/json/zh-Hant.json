@@ -20,6 +20,19 @@
     "strategy": "策略"
   },
   "pages": {
+    "launcher": {
+        "games": "遊戲",
+        "gamesDesc": "暢玩未被封鎖的優質遊戲",
+        "lyra": "Lyra",
+        "lyraDesc": "收聽未被封鎖的 SoundCloud",
+        "sharkord": "Sharkord",
+        "sharkordDesc": "傳訊息給朋友",
+        "clickToOpenAdminPanel": "點擊開啟管理面板",
+        "photoBy": "攝影:",
+        "on": "/",
+        "unsplash": "Unsplash",
+        "go": "前往"
+    },
     "home": {
       "title": "Spark X3",
       "games": "遊戲",

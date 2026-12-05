@@ -20,6 +20,19 @@
         "strategy": "Strategy"
     },
     "pages": {
+        "launcher": {
+            "games": "Games",
+            "gamesDesc": "play quality unblocked games",
+            "lyra": "Lyra",
+            "lyraDesc": "listen to unblocked soundcloud",
+            "sharkord": "Sharkord",
+            "sharkordDesc": "message your friends",
+            "clickToOpenAdminPanel": "Click to open admin panel",
+            "photoBy": "Photo by",
+            "on": "on",
+            "unsplash": "Unsplash",
+            "go": "Go"
+        },
         "home": {
             "title": "Spark X3",
             "games": "Games",

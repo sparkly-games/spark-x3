@@ -20,6 +20,19 @@
         "strategy": "Strategie"
     },
     "pages": {
+        "launcher": {
+            "games": "Games",
+            "gamesDesc": "speel goede gedeblokkeerde games",
+            "lyra": "Lyra",
+            "lyraDesc": "luister naar gedeblokkeerde SoundCloud",
+            "sharkord": "Sharkord",
+            "sharkordDesc": "stuur berichten naar je vrienden",
+            "clickToOpenAdminPanel": "Klik om het beheerpaneel te openen",
+            "photoBy": "Foto door",
+            "on": "op",
+            "unsplash": "Unsplash",
+            "go": "Ga"
+        },
         "home": {
             "title": "Spark X3",
             "games": "Games",

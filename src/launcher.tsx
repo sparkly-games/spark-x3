@@ -10,6 +10,9 @@ import {
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
+import { langs } from "./localisation/create-lang";
+import { useLanguage } from "./localisation/LanguageContext";
+
 type App = {
   label: string;
   description: string;
@@ -17,13 +20,6 @@ type App = {
   href?: string; // local path ("/games") or full URL ("https://...")
   newTab?: boolean; // open in a new tab instead of this one
 };
-
-// The only thing you need to edit: add, remove or reorder entries here.
-const APPS = new Map<string, App>([
-  ["games", { label: "games", description: "play quality unblocked games", icon: Gamepad2, href: "/games" }],
-  ["chat", { label: "sharkord", description: "message your friends", icon: MessageCircle, href: "https://sharkord.sparkx3.lgbt.sh", newTab: true }],
-  ["music", { label: "lyra", description: "listen to unblocked soundcloud", icon: Music, href: "https://lyra.sparkx3.lgbt.sh", newTab: true }],
-]);
 
 // Served from your public folder: public/images/other/mountain-lake.png
 const BACKGROUND_URL = "/images/other/mountain-lake.png";
@@ -38,7 +34,21 @@ type Props = {
 };
 
 export default function Launcher({ onLaunch }: Props) {
+  const { language, setLanguage, lang } = useLanguage();
+  
+  const strings = lang.src.pages.launcher;
+
+  const [languageOpen, setLanguageOpen] = useState(false);
   const [version, setVersion] = useState(() => () => "");
+
+  // The only thing you need to edit: add, remove or reorder entries here.
+  const APPS = new Map<string, App>([
+    ["games", { label: strings.games, description: strings.gamesDesc, icon: Gamepad2, href: "/games" }],
+    ["chat", { label: strings.sharkord, description: strings.sharkordDesc, icon: MessageCircle, href: "https://sharkord.sparkx3.lgbt.sh", newTab: true }],
+    ["music", { label: strings.lyra, description: strings.lyraDesc, icon: Music, href: "https://lyra.sparkx3.lgbt.sh", newTab: true }],
+  ]);
+
+
   const entries = Array.from(APPS);
   const count = entries.length;
 
@@ -195,7 +205,7 @@ export default function Launcher({ onLaunch }: Props) {
                   }}
                   className="group/go flex items-center gap-1 rounded-full bg-white py-2 pl-5 pr-3 font-semibold text-neutral-900 transition hover:scale-105 hover:bg-neutral-200 hover:shadow-lg active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
-                  Go
+                  {strings.go}
                   <ChevronRight className="h-5 w-5 transition-transform group-hover/go:translate-x-1" aria-hidden="true" />
                 </button>
                 {/* Docs: disabled for now. To enable, remove `disabled` and add an onClick */}
@@ -213,7 +223,7 @@ export default function Launcher({ onLaunch }: Props) {
         })}
       </div>
 
-      <p className="h-5 text-sm text-neutral-400" aria-live="polite" onClick={() => openHref("https://admin.sparkx3.lgbt.sh", true)} title="Click to open admin panel">
+      <p className="h-5 text-sm text-neutral-400" aria-live="polite" onClick={() => openHref("https://admin.sparkx3.lgbt.sh", true)} title={strings.clickToOpenAdminPanel}>
         {version()}
       </p>
 
@@ -239,7 +249,7 @@ export default function Launcher({ onLaunch }: Props) {
       </div>
 
       <footer className="absolute inset-x-0 bottom-0 p-4 text-center text-xs text-neutral-300">
-        Photo by{" "}
+        {strings.photoBy}{" "}
         <a
           href={`https://unsplash.com/@lucamicheli${UTM}`}
           target="_blank"
@@ -248,16 +258,74 @@ export default function Launcher({ onLaunch }: Props) {
         >
           Luca Micheli
         </a>{" "}
-        on{" "}
+        {strings.on}{" "}
         <a
           href={`https://unsplash.com/photos/vestrahorn-mountain-reflected-on-icelandic-beach-ruWkmt3nU58${UTM}`}
           target="_blank"
           rel="noopener noreferrer"
           className="underline underline-offset-2 transition hover:text-white"
         >
-          Unsplash
+          {strings.unsplash}
         </a>
       </footer>
+      <div className="absolute right-5 bottom-5 flex items-center gap-2">      
+        {languageOpen && (
+          <div
+            className="
+              absolute right-0 bottom-11 z-50 min-w-40
+              overflow-hidden rounded-lg border border-zinc-700
+              bg-zinc-900 p-1 shadow-xl
+            "
+          >
+            {Object.entries(langs).map(([code, languageData]) => (
+              <button
+                key={code}
+                type="button"
+                onClick={() => {
+                  setLanguage(code);
+                  setLanguageOpen(false);
+                }}
+                className={`
+                  flex w-full items-center gap-2 rounded-md
+                  px-3 py-2 text-left text-sm transition
+                  hover:bg-zinc-800
+                  ${
+                    language === code
+                      ? "bg-zinc-800 text-white"
+                      : "text-zinc-300"
+                  }
+                `}
+              >
+                <span className="w-6 text-center">
+                  {languageData?.icon}
+                </span>
+      
+                <span>
+                  {languageData?.displayName.replace(
+                    `${languageData?.icon} `,
+                    ""
+                  )}
+                </span>
+              </button>
+            ))}
+          </div>
+        )}
+        <button
+          type="button"
+          title="Language"
+          aria-label="Language"
+          aria-expanded={languageOpen}
+          onClick={() => setLanguageOpen((open) => !open)}
+          className="
+            flex h-9 w-9 cursor-pointer items-center justify-center
+            rounded border border-zinc-700 bg-zinc-800
+            text-base leading-none transition
+            hover:border-zinc-500 hover:bg-zinc-700
+          "
+        >
+          {lang.icon}
+        </button>
+      </div>
     </div>
   );
 }

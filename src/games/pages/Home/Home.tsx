@@ -5,6 +5,7 @@ import AnnouncementPanel from "../../components/AnnouncementPanel/AnnouncementPa
 import { games } from "../../data/games";
 
 import { useLanguage } from "../../../localisation/LanguageContext";
+import { langs } from "../../../localisation/create-lang";
 
 import { Key, Megaphone, Trash2 } from "lucide-react";
 
@@ -14,6 +15,11 @@ import { useAnnouncements } from "../../hooks/useAnnouncements";
 import { getDeviceId } from "../../lib/deviceId";
 
 export default function Home() {
+
+  const { language, setLanguage, lang } = useLanguage();
+  const strings = lang.src.pages.home;
+  
+  const [languageOpen, setLanguageOpen] = useState(false);
 
   const decodeIfBase64 = (text: string) => {
     try {
@@ -37,8 +43,6 @@ export default function Home() {
 
     fetchVersion();
   }, []);
-
-  const strings = useLanguage().lang.src;
 
   const tags = [
     ...new Set(
@@ -97,13 +101,13 @@ export default function Home() {
     const code = unlockCode.trim();
 
     if (!code) {
-      setUnlockError(strings.pages.home.unlockErrorNoCode);
+      setUnlockError(strings.unlockErrorNoCode);
       return;
     }
 
     // Replace this with your actual unlock code.
     if (code !== "CLE4N-SPRX3") {
-      setUnlockError(strings.pages.home.unlockErrorInvalidCode);
+      setUnlockError(strings.unlockErrorInvalidCode);
       return;
     }
 
@@ -154,7 +158,7 @@ export default function Home() {
         >
           <div>
             <h1 className="text-2xl font-bold">
-              {strings.pages.home.title}{" "}
+              {strings.title}{" "}
               <span
                 onClick={handleGamesTap}
                 className="
@@ -162,12 +166,12 @@ export default function Home() {
                   select-none
                 "
               >
-                {strings.pages.home.games}
+                {strings.games}
               </span>
             </h1>
 
             <p className="mt-1 text-sm text-zinc-400">
-              {strings.pages.home.subline}
+              {strings.subline}
             </p>
           </div>
 
@@ -233,13 +237,13 @@ export default function Home() {
         {search.trim() ? (
           filteredGames.length > 0 ? (
             <GameRow
-              title={strings.pages.home.searchResults}
+              title={strings.searchResults}
               games={filteredGames}
             />
           ) : (
             <div className="py-16 text-center">
               <p className="text-sm text-zinc-500">
-                {strings.pages.home.noGamesFound} "{search.trim()}"
+                {strings.noGamesFound} "{search.trim()}"
               </p>
             </div>
           )
@@ -300,11 +304,11 @@ export default function Home() {
             <div className="flex items-start justify-between gap-4">
               <div>
                 <h2 className="text-lg font-bold">
-                  {strings.pages.home.deviceReference}
+                  {strings.deviceReference}
                 </h2>
 
                 <p className="mt-1 text-sm text-zinc-400">
-                  {strings.pages.home.deviceReferenceHelptext}
+                  {strings.deviceReferenceHelptext}
                 </p>
               </div>
 
@@ -395,7 +399,7 @@ export default function Home() {
                 hover:bg-zinc-200
               "
             >
-              {strings.pages.home.close}
+              {strings.close}
             </button>
           </div>
         </div>
@@ -452,11 +456,11 @@ export default function Home() {
                 </div>
 
                 <h2 className="text-lg font-bold">
-                  {strings.pages.home.unlockBrokenGames}
+                  {strings.unlockBrokenGames}
                 </h2>
 
                 <p className="mt-1 text-sm text-zinc-400">
-                  {strings.pages.home.unlockBrokenGamesHelptext}
+                  {strings.unlockBrokenGamesHelptext}
                 </p>
               </div>
 
@@ -493,7 +497,7 @@ export default function Home() {
                   handleUnlock();
                 }
               }}
-              placeholder={strings.pages.home.brokenGamesTextInputPlaceholder}
+              placeholder={strings.brokenGamesTextInputPlaceholder}
               autoFocus
               className="
                 mt-5
@@ -534,7 +538,7 @@ export default function Home() {
                   hover:bg-zinc-200
                 "
               >
-                {strings.pages.home.unlockModalButtonText}
+                {strings.unlockModalButtonText}
               </button>
 
               <button
@@ -574,6 +578,64 @@ export default function Home() {
           </div>
         </div>
       )}
+      <div className="absolute right-5 bottom-5 flex items-center gap-2">      
+        {languageOpen && (
+          <div
+            className="
+              absolute right-0 bottom-11 z-50 min-w-40
+              overflow-hidden rounded-lg border border-zinc-700
+              bg-zinc-900 p-1 shadow-xl
+            "
+          >
+            {Object.entries(langs).map(([code, languageData]) => (
+              <button
+                key={code}
+                type="button"
+                onClick={() => {
+                  setLanguage(code);
+                  setLanguageOpen(false);
+                }}
+                className={`
+                  flex w-full items-center gap-2 rounded-md
+                  px-3 py-2 text-left text-sm transition
+                  hover:bg-zinc-800
+                  ${
+                    language === code
+                      ? "bg-zinc-800 text-white"
+                      : "text-zinc-300"
+                  }
+                `}
+              >
+                <span className="w-6 text-center">
+                  {languageData?.icon}
+                </span>
+            
+                <span>
+                  {languageData?.displayName.replace(
+                    `${languageData?.icon} `,
+                    ""
+                  )}
+                </span>
+              </button>
+            ))}
+          </div>
+        )}
+        <button
+          type="button"
+          title="Language"
+          aria-label="Language"
+          aria-expanded={languageOpen}
+          onClick={() => setLanguageOpen((open) => !open)}
+          className="
+            flex h-9 w-9 cursor-pointer items-center justify-center
+            rounded border border-zinc-700 bg-zinc-800
+            text-base leading-none transition
+            hover:border-zinc-500 hover:bg-zinc-700
+          "
+        >
+          {lang.icon}
+        </button>
+      </div>
     </main>
   );
 }

@@ -28,7 +28,7 @@ export default function ProtectedRoute({
     null
   );
 
-  const strings = useLanguage().lang.src;
+  const strings = useLanguage().lang.src.pages.play;
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -55,7 +55,7 @@ export default function ProtectedRoute({
   if (loading) {
     return (
       <div className="center-screen">
-        {strings.pages.play.loadingGameTextLine2}
+        {strings.loadingGameTextLine2}
       </div>
     );
   }

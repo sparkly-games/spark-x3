@@ -20,7 +20,8 @@ export default function BanScreen({
   expiresAt,
 }: Props) {
 
-  const strings = useLanguage().lang.src;
+  const strings = useLanguage().lang.src.pages.banScreen;
+  const stringsMeta = useLanguage().lang.src.meta;
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-zinc-950 px-5 text-white">
@@ -29,22 +30,22 @@ export default function BanScreen({
           {/* Branding */}
           <div className="mb-8">
             <div className="text-lg font-extrabold tracking-tight">
-              {strings.pages.banScreen.title}
+              {strings.title}
             </div>
 
             <div className="mt-1 text-xs font-semibold uppercase tracking-[0.18em] text-zinc-600">
-              {strings.pages.banScreen.subtitle}
+              {strings.subtitle}
             </div>
           </div>
 
           {/* Heading */}
           <div>
             <h1 className="text-2xl font-bold tracking-tight">
-              {strings.pages.banScreen.accessRestricted}
+              {strings.accessRestricted}
             </h1>
 
             <p className="mt-2 text-sm leading-6 text-zinc-400">
-              {strings.pages.banScreen.accessRestrictedSublineText}
+              {strings.accessRestrictedSublineText}
             </p>
           </div>
 
@@ -52,7 +53,7 @@ export default function BanScreen({
           <div className="mt-7 overflow-hidden rounded-lg border border-zinc-800 bg-zinc-950">
             <div className="border-b border-zinc-800 px-4 py-4">
               <div className="text-xs font-medium text-zinc-600">
-                {strings.pages.banScreen.deviceReference}
+                {strings.deviceReference}
               </div>
 
               <code className="mt-2 block break-all text-sm text-zinc-300">
@@ -63,18 +64,18 @@ export default function BanScreen({
             {reason && (
               <div className="border-b border-zinc-800 px-4 py-4">
                 <div className="text-xs font-medium text-zinc-600">
-                  {strings.pages.banScreen.reason}
+                  {strings.reason}
                 </div>
 
                 <div className="mt-1 text-sm text-zinc-300">
-                  {strings.meta?.flag == "🇬🇧" ? reason : strings.pages.banScreen.reasonNotAvailable}
+                  {stringsMeta?.flag == "🇬🇧" ? reason : strings.reasonNotAvailable}
                 </div>
               </div>
             )}
 
             <div className="px-4 py-4">
               <div className="text-xs font-medium text-zinc-600">
-                {strings.pages.banScreen.expiresAt}
+                {strings.expiresAt}
               </div>
 
               <div className="mt-1 text-sm text-zinc-300">
@@ -86,13 +87,13 @@ export default function BanScreen({
           {/* Help */}
           <div className="mt-6 rounded-lg border border-zinc-800 bg-zinc-900/50 p-4">
             <p className="text-xs leading-5 text-zinc-500">
-              {strings.pages.banScreen.errorHelptextLong}
+              {strings.errorHelptextLong}
             </p>
           </div>
         </div>
 
         <p className="mt-4 text-center text-xs text-zinc-700">
-          {strings.pages.banScreen.baselineBranding}
+          {strings.baselineBranding}
         </p>
       </section>
     </main>

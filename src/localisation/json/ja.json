@@ -20,6 +20,19 @@
         "strategy": "ストラテジー"
     },
     "pages": {
+        "launcher": {
+            "games": "ゲーム",
+            "gamesDesc": "ブロックされない高品質なゲームをプレイ",
+            "lyra": "Lyra",
+            "lyraDesc": "ブロックされずにSoundCloudを聴く",
+            "sharkord": "Sharkord",
+            "sharkordDesc": "友達にメッセージを送る",
+            "clickToOpenAdminPanel": "クリックして管理パネルを開く",
+            "photoBy": "写真:",
+            "on": "/",
+            "unsplash": "Unsplash",
+            "go": "移動"
+        },
         "home": {
             "title": "Spark X3",
             "games": "ゲーム",
