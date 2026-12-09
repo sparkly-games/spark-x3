@@ -578,7 +578,7 @@ export default function Home() {
           </div>
         </div>
       )}
-      <div className="absolute right-5 bottom-5 flex items-center gap-2">      
+      <div className="fixed right-5 bottom-5 flex items-center gap-2">      
         {languageOpen && (
           <div
             className="

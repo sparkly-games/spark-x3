@@ -610,5 +610,11 @@ export const games: Game[] = [
     broken: true, // Pending testing for mobile.
     poster: "/images/games/soccerstars.png",
     tags: ["sports", "casual"]
+  },
+  {
+    id: "outhold",
+    title: "Outhold",
+    poster: "/images/games/outhold.png",
+    tags: ["strategy", "action"]
   }
 ];
