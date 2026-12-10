@@ -610,5 +610,19 @@ export const games: Game[] = [
     broken: true, // Pending testing for mobile.
     poster: "/images/games/soccerstars.png",
     tags: ["sports", "casual"]
+  },
+
+  {
+    id: "rugby-rush",
+    title: "Rugby Rush",
+    poster: "/images/games/rugbyrush.jpg",
+    tags: ["sports", "arcade"]
+  },
+
+  {
+    id: "openkrillion",
+    title: "Krillion",
+    poster: "/images/games/openkrillion.png",
+    tags: ["brain-break", "arcade"]
   }
 ];
