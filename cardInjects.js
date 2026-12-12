@@ -1,36 +1,21 @@
 const cards = [
-    {
-        ref: "sparxmaths",
-        disabled: false
-    },
-    {
-        ref: "classcharts",
-        disabled: false
-    },
-    {
-        ref: "senecalearning",
-        disabled: false
-    },
-    {
-        ref: "msword",
-        disabled: false
-    },
-    {
-        ref: "teams-edu",
-        disabled: false
-    },
-    {
-        ref: "onedrive",
-        disabled: false
-    },
-    {
-        ref: "sparxscience",
-        disabled: false
-    },
-    {
-        ref: "sparxreader",
-        disabled: false
-    }
+    // TEMPLATE: { ref: "" },
+    { ref: "sparxmaths" },
+    { ref: "classcharts" },
+    { ref: "senecalearning" },
+    { ref: "msword" },
+    { ref: "teams-edu" },
+    { ref: "onedrive" },
+    { ref: "sparxscience" },
+    { ref: "sparxreader" },
+    { ref: "4c5a6db0" },
+    { ref: "1d4f83de" },
+    { ref: "b5f9783c" },
+    { ref: "a96e3293" },
+    { ref: "c8aebb0d" },
+    { ref: "056c24e9" },
+    { ref: "b5830cb9" }
+    
 ];
 
 const errors = {
