@@ -624,5 +624,11 @@ export const games: Game[] = [
     title: "Krillion",
     poster: "/images/games/openkrillion.png",
     tags: ["brain-break", "arcade"]
+  },
+  {
+    id: "adventure-capitalist",
+    title: "Adventure Capitalist",
+    poster: "/images/games/adventurecapitalist.png",
+    tags: ["idle", "casual"]
   }
 ];
