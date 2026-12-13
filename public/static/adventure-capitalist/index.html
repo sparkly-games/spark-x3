@@ -2,12 +2,13 @@
 <html lang="en-us">
  
 <head>
+    <base href="https://rawcdn.githack.com/selenite-cc/selenite-old/9c743188888af0986c8c7b293dbac8f9e421a4ee/adventure-capitalist/">
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <title>Unity WebGL Player | AdVenture Capitalist!</title>
     <link rel="stylesheet" href="TemplateData/style.css">
     <script src="TemplateData/UnityProgress.js"></script>
-    <script src="/js/all.min.js"></script>
+    <script src="/js/all.js"></script>
 
 </head>
  
@@ -68,6 +69,13 @@
     </script>
     <script src="Release/UnityConfig.js"></script>
     <script src="Release/fileloader.js"></script>
+          <script>
+if (!console.logError) {
+    console.logError = function () {
+        console.error.apply(console, arguments);
+    };
+}
+</script>
     <script>
         if (!(!Math.fround)) {
             var script = document.createElement('script');
@@ -117,4 +125,4 @@
     </script>
 </body>
  
-</html>
+</html> 
