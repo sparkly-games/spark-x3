@@ -630,5 +630,11 @@ export const games: Game[] = [
     title: "Adventure Capitalist",
     poster: "/images/games/adventurecapitalist.png",
     tags: ["idle", "casual"]
+  },
+  {
+    id: "rocket-soccer-derby",
+    title: "Rocket League",
+    poster: "/images/games/rocketsoccerderby.png",
+    tags: ["sports", "arcade"]
   }
 ];
