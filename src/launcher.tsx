@@ -35,7 +35,11 @@ type Props = {
 
 export default function Launcher({ onLaunch }: Props) {
   const { language, setLanguage, lang } = useLanguage();
-  
+
+  let baseDomain = window.location.hostname.split(".").slice(1).join(".") ? window.location.hostname.split(".").slice(1).join(".") : "sprx.lgbt.sh";
+
+  const sharkordGenHref = `https://sharkord.${baseDomain}/`;
+  const lyraGenHref = `https://lyra.${baseDomain}/`; 
   const strings = lang.src.pages.launcher;
 
   const [languageOpen, setLanguageOpen] = useState(false);
@@ -44,8 +48,8 @@ export default function Launcher({ onLaunch }: Props) {
   // The only thing you need to edit: add, remove or reorder entries here.
   const APPS = new Map<string, App>([
     ["games", { label: strings.games, description: strings.gamesDesc, icon: Gamepad2, href: "/games" }],
-    ["chat", { label: strings.sharkord, description: strings.sharkordDesc, icon: MessageCircle, href: "https://sharkord.sparkx3.lgbt.sh", newTab: true }],
-    ["music", { label: strings.lyra, description: strings.lyraDesc, icon: Music, href: "https://lyra.sparkx3.lgbt.sh", newTab: true }],
+    ["chat", { label: strings.sharkord, description: strings.sharkordDesc, icon: MessageCircle, href: sharkordGenHref, newTab: true }],
+    ["music", { label: strings.lyra, description: strings.lyraDesc, icon: Music, href: lyraGenHref, newTab: true }],
   ]);
 
 
