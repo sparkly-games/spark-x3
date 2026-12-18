@@ -560,13 +560,6 @@ export const games: Game[] = [
     tags: ["horror"]
   },
   {
-    id: "geometry-dash",
-    title: "Geometry Dash",
-    broken: true, // Game doesn't load.
-    poster: "/images/games/geometrydash.png",
-    tags: ["arcade", "casual"]
-  },
-  {
     id: "dta-6",
     title: "DTA6",
     poster: "/images/games/dta6.png",
@@ -604,13 +597,6 @@ export const games: Game[] = [
     poster: "/images/games/streetsoccer.png",
     tags: ["sports", "casual"]
   },
-  {
-    id: "soccer-stars",
-    title: "Soccer Stars",
-    broken: true, // Pending testing for mobile.
-    poster: "/images/games/soccerstars.png",
-    tags: ["sports", "casual"]
-  },
 
   {
     id: "rugby-rush",
@@ -634,7 +620,14 @@ export const games: Game[] = [
   {
     id: "rocket-soccer-derby",
     title: "Rocket League",
+    broken: true, // Needs unity3d support and some essential remote poki func
     poster: "/images/games/rocketsoccerderby.png",
     tags: ["sports", "arcade"]
+  },
+  {
+    id: "minecraft-td",
+    title: "Minecraft Tower Defense",
+    poster: "/images/games/mtd.png",
+    tags: ["strategy", "casual"]
   }
 ];
