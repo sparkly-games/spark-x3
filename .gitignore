@@ -31,7 +31,8 @@ dist-ssr/
 *.njsproj
 *.sln
 
-*-key.pem
+cert.pem
+key.pem
 
 # Vim swap files (but keep Flash files)
 *.sw?

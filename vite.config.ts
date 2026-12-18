@@ -1,7 +1,7 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
-// import fs from 'fs';
+import fs from 'fs';
 import { fileURLToPath } from "url";
 
 const rewrites = {
@@ -38,10 +38,10 @@ export default defineConfig({
   server: {
     ...(process.env.NODE_ENV === "development"
       ? {
-        // https: {
-          // key: fs.readFileSync("./localhost-key.pem"),
-          // cert: fs.readFileSync("./localhost.pem")
-        // }
+        https: {
+          key: fs.readFileSync("./key.pem"),
+          cert: fs.readFileSync("./cert.pem")
+        }
       } : {}),
       allowedHosts: [".local"]
   }
